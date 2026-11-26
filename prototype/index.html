@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portal Satu Data Indonesia</title>
+<style>:root{--accent:#b42318;--bg:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 system-ui,"Segoe UI",sans-serif;background:var(--bg);color:#1d2230}
+main{padding:24px;width:100%;min-width:0}
+h2{font-size:22px;margin-bottom:16px}h3{font-size:16px;margin-bottom:10px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:#fff;border:1px solid #e3e6ee;border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
+.grid>.card{margin:0}
+.k{color:#667085;font-size:13px}.v{font-size:24px;font-weight:700}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #edf0f5;white-space:nowrap}th{color:#667085;font-weight:600}
+form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}
+label{display:grid;gap:4px;font-size:13px;color:#475467}
+input,select{font:inherit;padding:8px 10px;border:1px solid #cfd4df;border-radius:8px;background:#fff;width:100%}
+.btn{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600}
+.btn.alt{background:#eef0f5;color:#1d2230}.btn.sm{padding:4px 10px;font-size:13px}
+.tag{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600}
+.g{background:#dcfae6;color:#085d3a}.y{background:#fef0c7;color:#7a4504}.r{background:#fee4e2;color:#912018}.n{background:#eef0f5;color:#344054}
+.bar{height:10px;background:#eef0f5;border-radius:99px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--accent)}
+.bar i.y{background:#f79009}.bar i.r{background:#d92d20}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#toast{position:fixed;right:16px;bottom:16px;background:#1d2230;color:#fff;padding:10px 16px;border-radius:8px;display:none;max-width:90vw}
+.note{font-size:12px;color:#667085;margin-top:18px}
+.donut-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.donut{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;flex:none}
+.donut>div{width:116px;height:116px;border-radius:50%;background:var(--card,#fff);display:grid;place-items:center;text-align:center;font-weight:700;font-size:14px}
+.legend{list-style:none;flex:1;min-width:180px}.legend li{display:flex;gap:8px;align-items:center;padding:4px 0}.legend i{width:10px;height:10px;border-radius:3px}.legend b{margin-left:auto}
+.cols{display:flex;gap:18px;align-items:flex-end;height:240px;padding-top:10px}.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:#667085}
+.col>div{display:flex;gap:4px;align-items:flex-end;flex:1;width:100%;justify-content:center}.col i{width:32%;max-width:34px;border-radius:5px 5px 0 0;background:var(--accent)}.col i.y{background:#f79009}
+.split{display:grid;gap:16px;grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-bottom:16px}.split>.card{margin:0}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+
+/* portal pemerintah: kop, menu horizontal, hero pencarian, footer */
+body{display:flex;flex-direction:column;min-height:100vh;background:#fff}
+.strip{background:#3b1212;color:#f4dede;font-size:12px;padding:6px 5vw}
+header{display:flex;gap:14px;align-items:center;padding:18px 5vw}.seal{width:46px;height:46px;border:3px solid #b42318;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#b42318}
+header h1{font-size:20px;line-height:1.2}
+nav{background:#b42318;padding:0 5vw}#nav{display:flex;overflow-x:auto}
+#nav button{border:0;background:none;color:#ffe4e2;font:inherit;padding:14px 18px;cursor:pointer;white-space:nowrap;border-bottom:4px solid transparent}#nav button.on{border-bottom-color:#fbbf24;color:#fff;font-weight:600}
+main{flex:1;padding:28px 5vw}h2{font-family:Georgia,serif;border-bottom:3px solid #b42318;padding-bottom:8px}
+.card{border-radius:2px;border-color:#e4d6d3}.btn,input,select{border-radius:2px!important}
+.search{background:#f6ecea;padding:30px;margin-bottom:20px;border-left:6px solid #b42318}.search input{font-size:18px;padding:14px}
+.cat{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}.side button{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px solid #e4d6d3;padding:10px 4px;font:inherit;cursor:pointer;text-align:left}.side button.on{color:#b42318;font-weight:700}
+.ds{border-bottom:1px solid #e4d6d3;padding:16px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.ds h3{color:#912018}
+footer{background:#2a0e0e;color:#d9bcbc;padding:22px 5vw;font-size:13px}
+@media(max-width:720px){.cat{grid-template-columns:minmax(0,1fr)}main{padding:16px}.search{padding:16px}}
+.bar i{background:#067647}.bar i.y{background:#f79009}.bar i.r{background:#d92d20}
+</style></head><body><div class="strip">Prototipe untuk kabupaten fiktif</div><header><h1>Portal Satu Data Indonesia</h1></header><nav><div id="nav"></div></nav><main></main><footer>Walidata: Diskominfo · Pembina data: BPS dan Bappeda · Format terbuka CSV dan JSON</footer><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>(n<0?'-':'')+'Rp'+Math.abs(Math.round(n)).toLocaleString('id-ID');
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const opt=a=>a.map(x=>`<option>${esc(x)}</option>`).join('');
+const table=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.length?r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}" class="k">Belum ada data.</td></tr>`}</table></div>`;
+const stat=(k,v,s='')=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="k">${s}</div></div>`;
+const bar=(label,right,pct,c='')=>`<div class="row"><span>${label}</span><span class="k">${right}</span></div><div class="bar"><i class="${c}" style="width:${Math.min(100,pct)}%"></i></div>`;
+let page,timer;
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(timer);timer=setTimeout(()=>t.style.display='none',2800)}
+function go(p){page=p;render()}
+function render(){
+  $('#nav').innerHTML=Object.keys(PAGES).map(p=>`<button class="${p===page?'on':''}" onclick="go('${p}')">${ICONS[p]?`<span class="ic" aria-hidden="true">${ICONS[p]}</span>`:''}<span>${p}</span></button>`).join('');
+  $('main').dataset.page=page;
+  $('main').innerHTML=`<h2>${page}</h2>`+PAGES[page]()+`<p class="note">Prototipe tampilan. Data dummy, tersimpan hanya selama halaman terbuka.${typeof NOTE==='string'?' '+NOTE:''}</p>`;
+}
+function donut(entries,colors,center){const t=sum(entries,e=>e[1])||1;let a=0;const seg=entries.map((e,i)=>{const s=a;a+=e[1]/t*100;return `${colors[i%colors.length]} ${s}% ${a}%`}).join(',');
+  return `<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${seg})"><div>${center}</div></div><ul class="legend">${entries.map((e,i)=>`<li><i style="background:${colors[i%colors.length]}"></i>${esc(e[0])}<b>${rp(e[1])}</b></li>`).join('')}</ul></div>`}
+function readForm(e){e.preventDefault();return Object.fromEntries(new FormData(e.target))}
+function csv(name,rows){const q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download=name;a.click()}
+
+const TITLE='Satu Data Daerah';
+const agencies=['Dinas Kesehatan','Dinas Pendidikan','Dinas Pertanian','Dinas Perhubungan'];
+const FIELDS={judul:'Judul',deskripsi:'Deskripsi',frekuensi:'Frekuensi',periode:'Periode',satuan:'Satuan',sumber:'Sumber',kontak:'Email kontak',lisensi:'Lisensi',wilayah:'Kode wilayah'};
+const REG=['99.01','99.01.01','99.01.02'];
+const full={deskripsi:'Rekap tahunan',frekuensi:'tahunan',periode:'2025',satuan:'unit',sumber:'OPD',kontak:'data@daerah.go.id',lisensi:'CC BY 4.0',wilayah:'99.01'};
+const ds=[{judul:'Jumlah puskesmas per kecamatan',o:agencies[0],t:'Kesehatan',st:'terbit',m:{...full},log:[]},{judul:'Jumlah sekolah dasar',o:agencies[1],t:'Pendidikan',st:'diajukan',m:{...full},log:[]},{judul:'Produksi padi',o:agencies[2],t:'Pertanian',st:'draft',m:{...full,satuan:'',lisensi:''},log:[]},{judul:'Jumlah halte',o:agencies[3],t:'Infrastruktur',st:'revisi',m:{...full,wilayah:'abc'},log:['diajukan → revisi: kode wilayah tidak valid']}];
+[['Jumlah posyandu aktif',0,'Kesehatan'],['Jumlah guru sekolah dasar',1,'Pendidikan'],['Luas lahan sawah',2,'Pertanian'],['Panjang jalan kabupaten',3,'Infrastruktur']].forEach(([judul,i,t])=>ds.push({judul,o:agencies[i],t,st:'terbit',m:{...full},log:[]}));
+let q='',fo='Semua OPD',edit=null;
+const vals=d=>({...d.m,judul:d.judul});
+function issues(d){const v=vals(d),e=Object.keys(FIELDS).filter(k=>!v[k]).map(k=>FIELDS[k]+' belum diisi');
+  if(v.wilayah&&!REG.includes(v.wilayah))e.push('Kode wilayah tidak dikenal');
+  if(v.kontak&&!/^\S+@\S+\.\S+$/.test(v.kontak))e.push('Format email salah');return e}
+const score=d=>Math.max(0,Math.round(100*(1-issues(d).length/Object.keys(FIELDS).length)));
+const tag=s=>`<span class="tag ${{terbit:'g',diajukan:'y',revisi:'r',draft:'n'}[s]}">${s}</span>`;
+function move(i,to,note){const d=ds[i];if(to!=='revisi'&&issues(d).length)return toast('Ditolak: '+issues(d)[0]);
+  d.log.push(`${d.st} → ${to}${note?': '+note:''}`);d.st=to;render();toast('Status: '+to)}
+function save(e){const f=readForm(e),m={...f};delete m.judul;delete m.o;delete m.t;
+  const d={judul:f.judul,o:f.o,t:f.t,st:'draft',m,log:[]};
+  if(edit!==null){d.st=ds[edit].st;d.log=ds[edit].log;ds[edit]=d}else ds.push(d);
+  edit=null;go('Daftar & verifikasi');toast(`Disimpan. Skor metadata ${score(d)}.`)}
+var list=function(){return table(['Judul','OPD','Topik','Unduh'],ds.map((d,i)=>[d,i]).filter(([d])=>d.st==='terbit'&&d.judul.toLowerCase().includes(q.toLowerCase())&&(fo==='Semua OPD'||d.o===fo)).map(([d,i])=>[esc(d.judul),d.o,esc(d.t),`<button class="btn sm" onclick="csv('dataset.csv',[['kode_wilayah','nilai'],['99.01.01','12'],['99.01.02','9']])">CSV</button>`]))}
+const PAGES={
+'Katalog publik':()=>`<div class="card"><form onsubmit="event.preventDefault()"><label>Cari dataset<input value="${esc(q)}" oninput="q=this.value;$('#hasil').innerHTML=list()"></label><label>OPD<select onchange="fo=this.value;$('#hasil').innerHTML=list()">${['Semua OPD',...agencies].map(a=>`<option ${a===fo?'selected':''}>${a}</option>`).join('')}</select></label></form></div><div class="card" id="hasil">${list()}</div><div class="card"><h3>API</h3><code>GET /api/catalog?q=puskesmas</code></div>`,
+'Unggah dataset':()=>{const d=edit!==null?ds[edit]:{judul:'',o:agencies[0],t:'',m:{}};const v=vals(d);
+ return `<div class="card"><p class="k">Peran: produsen data. ${edit!==null?'Memperbaiki dataset.':'Field kosong akan menurunkan skor.'}</p><form onsubmit="save(event)"><label>OPD<select name="o">${agencies.map(a=>`<option ${a===d.o?'selected':''}>${a}</option>`).join('')}</select></label><label>Topik<input name="t" value="${esc(d.t)}"></label>${Object.entries(FIELDS).map(([k,l])=>`<label>${l}<input name="${k}" value="${esc(v[k]||'')}" ${k==='judul'?'required':''} ${k==='wilayah'?'placeholder="99.01"':''}></label>`).join('')}<label>Berkas CSV<input type="file" accept=".csv"></label><button class="btn">Simpan draf</button></form></div>`},
+'Daftar & verifikasi':()=>`<p class="k">Alur: draft → diajukan → revisi / terbit</p>${ds.map((d,i)=>`<div class="card"><div class="row"><h3>${esc(d.judul)}</h3>${tag(d.st)}</div><p class="k">${d.o} · skor metadata ${score(d)}</p>${issues(d).length?`<p class="k">${issues(d).map(esc).join(' · ')}</p>`:''}${d.log.length?`<p class="k">Riwayat: ${d.log.map(esc).join(' | ')}</p>`:''}<p>${d.st==='draft'||d.st==='revisi'?`<button class="btn sm" onclick="move(${i},'diajukan')">Ajukan</button> <button class="btn alt sm" onclick="edit=${i};go('Unggah dataset')">Perbaiki</button>`:d.st==='diajukan'?`<button class="btn sm" onclick="move(${i},'terbit')">Terbitkan (walidata)</button> <button class="btn alt sm" onclick="move(${i},'revisi','perlu diperbaiki')">Minta revisi</button>`:''}</p></div>`).join('')}`,
+'Dasbor kepatuhan':()=>{const n=ds.length,pct=f=>Math.round(ds.filter(f).length/n*100);
+ return `<div class="grid">${stat('Metadata lengkap',pct(d=>!issues(d).length)+'%')}${stat('Pakai kode referensi',pct(d=>REG.includes(d.m.wilayah))+'%')}${stat('Format terbuka','100%','semua unggahan CSV')}${stat('Dataset terbit',ds.filter(d=>d.st==='terbit').length)}</div>
+ <div class="card"><h3>Skor rata-rata per OPD</h3>${agencies.map(a=>{const x=ds.filter(d=>d.o===a),s=x.length?Math.round(sum(x,score)/x.length):0;return bar(a,`${s} · ${x.filter(d=>d.st==='terbit').length} terbit`,s,s<70?'r':s<90?'y':'')}).join('')}</div>`},
+'OPD & pengguna':()=>`<div class="card">${table(['OPD','Pengguna','Peran'],[...agencies.map((a,i)=>[a,'Operator '+(i+1),'produsen data']),['Diskominfo','Verifikator','walidata'],['Bappeda','Pimpinan','pembina data']])}</div>`
+};
+
+const ICONS={};
+function setO(i){fo=['Semua OPD',...agencies][i];render()}
+list=()=>{const r=ds.filter(d=>d.st==='terbit'&&d.judul.toLowerCase().includes(q.toLowerCase())&&(fo==='Semua OPD'||d.o===fo));
+ return `<p class="k">${r.length} dataset ditemukan</p>`+r.map(d=>`<div class="ds"><div><h3>${esc(d.judul)}</h3><div>${esc(d.m.deskripsi||'')}</div><p class="k">${d.o} · ${esc(d.t)} · ${esc(d.m.frekuensi||'')} · ${esc(d.m.lisensi||'')}</p></div><div><span class="tag g">skor ${score(d)}</span> <button class="btn sm" onclick="csv('dataset.csv',[['kode_wilayah','nilai'],['99.01.01','12'],['99.01.02','9']])">Unduh CSV</button></div></div>`).join('')};
+PAGES['Katalog publik']=()=>`<div class="search"><h3>Temukan data pemerintah daerah</h3><input aria-label="Cari dataset" placeholder="Cari dataset, misalnya puskesmas" value="${esc(q)}" oninput="q=this.value;$('#hasil').innerHTML=list()"></div>
+<div class="cat"><div class="side"><h3>Perangkat daerah</h3>${['Semua OPD',...agencies].map((a,i)=>`<button class="${a===fo?'on':''}" onclick="setO(${i})"><span>${a}</span><span>${ds.filter(d=>d.st==='terbit'&&(!i||d.o===a)).length}</span></button>`).join('')}<p class="k" style="margin-top:16px">API<br><code>GET /api/catalog?q=</code></p></div><div id="hasil">${list()}</div></div>`;
+
+go(Object.keys(PAGES)[0]);
+</script></body></html>
